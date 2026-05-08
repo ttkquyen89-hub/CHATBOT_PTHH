@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <!-- Tối ưu hóa cho thiết bị di động -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hóa Học Chatbot</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Ngăn cuộn toàn trang khi ở màn hình chat trên mobile */
+        body, html {
+            height: 100%;
+            overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Hiệu ứng 3D cho Tiêu đề lớn ở trang bìa */
+        .text-3d-title {
+            color: #d9652b;
+            text-shadow: 0 1px 0 #b34d17, 0 2px 0 #9c4212, 0 3px 0 #85370e, 0 4px 0 #6e2c0a, 0 8px 10px rgba(0,0,0,0.5);
+        }
+
+        /* Hiệu ứng 3D cho Tiêu đề nhỏ ở phòng chat */
+        .text-3d-header {
+            color: #d9652b;
+            text-shadow: 0 1px 0 #b34d17, 0 2px 0 #9c4212, 0 3px 0 #85370e, 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        /* Tùy chỉnh thanh cuộn cho đẹp hơn */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+
+    <!-- ================= VIEW TRANG BÌA ================= -->
+    <div id="intro-view" class="flex items-center justify-center h-full w-full bg-gradient-to-br from-green-800 to-green-950 p-4 relative overflow-hidden transition-opacity duration-300">
+        
+        <!-- Họa tiết mờ ở phông nền -->
+        <div class="absolute top-10 left-10 opacity-10 transform -rotate-45 text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V2"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg>
+        </div>
+        <div class="absolute bottom-10 right-10 opacity-10 transform rotate-12 text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v17.5A2.5 2.5 0 0 1 6.5 22v0A2.5 2.5 0 0 1 4 19.5V2"/><path d="M20 2v17.5a2.5 2.5 0 0 1-2.5 2.5v0a2.5 2.5 0 0 1-2.5-2.5V2"/><path d="M3 2h7"/><path d="M14 2h7"/><path d="M9 16H4"/><path d="M20 16h-5"/></svg>
+        </div>
+        
+        <div class="max-w-md w-full bg-white/95 backdrop-blur-sm rounded-3xl shadow-2xl overflow-hidden p-8 text-center relative z-10 border border-green-700/30">
+            <!-- Cụm dụng cụ thí nghiệm ở giữa -->
+            <div class="flex justify-center items-end space-x-4 mb-8">
+                <div class="w-14 h-14 bg-orange-100 rounded-full flex items-center justify-center shadow-inner transform -rotate-12 mb-2 border border-orange-200 text-orange-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V2"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg>
+                </div>
+                <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center z-10 border border-green-200 shadow-[0_10px_20px_rgba(21,128,61,0.2)] text-green-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3h15"/><path d="M6 3v16a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V3"/><path d="M6 14h12"/></svg>
+                </div>
+                <div class="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center shadow-inner transform rotate-12 mb-2 border border-blue-200 text-blue-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v17.5A2.5 2.5 0 0 1 6.5 22v0A2.5 2.5 0 0 1 4 19.5V2"/><path d="M20 2v17.5a2.5 2.5 0 0 1-2.5 2.5v0a2.5 2.5 0 0 1-2.5-2.5V2"/><path d="M3 2h7"/><path d="M14 2h7"/><path d="M9 16H4"/><path d="M20 16h-5"/></svg>
+                </div>
+            </div>
+            
+            <h1 class="text-4xl font-extrabold mb-6 tracking-tight text-3d-title">
+                Hóa Học Chatbot
+            </h1>
+            
+            <p class="text-gray-700 mb-8 leading-relaxed font-medium">
+                Chào mừng bạn! Chatbot này giúp tra cứu nhanh các phương trình phản ứng hóa học cơ bản:<br><br>
+                <span class="font-bold text-green-800 bg-green-100 px-4 py-1.5 rounded-full border border-green-200 inline-block shadow-sm text-sm">
+                    Acid, Base, Muối & Kim loại
+                </span><br><br>
+                Hãy nhập các chất tham gia để xem phản ứng.
+            </p>
+            <button onclick="openChat()" class="w-full bg-gradient-to-r from-[#e06d31] to-[#b34d17] hover:from-[#d9652b] hover:to-[#9c4212] text-white font-bold py-4 px-6 rounded-2xl flex items-center justify-center transition-all shadow-lg active:scale-95">
+                <svg class="w-6 h-6 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                Vào phòng chat
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= VIEW PHÒNG CHAT ================= -->
+    <div id="chat-view" class="hidden flex-col h-full w-full bg-gray-50 absolute top-0 left-0">
+        <!-- Header -->
+        <header class="bg-white shadow-sm px-4 py-3 flex items-center border-b border-gray-200 shrink-0">
+            <button onclick="openIntro()" class="p-2 hover:bg-gray-100 rounded-full transition-colors text-gray-600 mr-2 active:bg-gray-200">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+            </button>
+            <div class="flex items-center">
+                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3 shadow-inner text-blue-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3h15"/><path d="M6 3v16a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V3"/><path d="M6 14h12"/></svg>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg tracking-tight text-3d-header">TRỢ LÝ HÓA HỌC</h1>
+                    <p class="text-xs text-green-500 font-medium flex items-center mt-0.5">
+                        <span class="w-2 h-2 bg-green-500 rounded-full mr-1 inline-block animate-pulse"></span>
+                        Đang hoạt động
+                    </p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Khung chứa tin nhắn -->
+        <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-6 pb-20">
+            <!-- Tin nhắn sẽ được chèn vào đây bằng JS -->
+        </div>
+
+        <!-- Khung nhập văn bản -->
+        <div class="bg-white p-3 border-t border-gray-200 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)] shrink-0 pb-safe">
+            <div class="max-w-4xl mx-auto flex items-center bg-gray-100 rounded-full p-1 border border-transparent focus-within:border-blue-300 focus-within:bg-white transition-all duration-300 shadow-inner">
+                <!-- Text size > 16px (text-base) để không bị zoom trên iOS -->
+                <input
+                    id="chat-input"
+                    type="text"
+                    placeholder="Nhập chất (VD: hcl + naoh)..."
+                    class="flex-1 bg-transparent border-none px-4 py-3 outline-none text-gray-700 placeholder-gray-400 text-base"
+                    onkeypress="handleKeyPress(event)"
+                />
+                <button
+                    id="send-btn"
+                    onclick="sendMessage()"
+                    class="bg-blue-600 text-white p-3 rounded-full hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed transition-colors shadow-md ml-1 active:scale-95"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- NGỮ LIỆU ĐÍNH KÈM ---
+        const rawData = `I. Acid + Base
+HCl + NaOH → NaCl + H₂O
+H₂SO₄ + 2KOH → K₂SO₄ + 2H₂O
+HNO₃ + Ca(OH)₂ → Ca(NO₃)₂ + 2H₂O
+2HCl + Mg(OH)₂ → MgCl₂ + 2H₂O
+H₃PO₄ + 3NaOH → Na₃PO₄ + 3H₂O
+H₂SO₄ + Ba(OH)₂ → BaSO₄↓ + 2H₂O
+CH₃COOH + NaOH → CH₃COONa + H₂O
+2HNO₃ + Cu(OH)₂ → Cu(NO₃)₂ + 2H₂O
+HCl + NH₄OH → NH₄Cl + H₂O
+H₂CO₃ + Ca(OH)₂ → CaCO₃↓ + 2H₂O
+H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O
+HNO₃ + KOH → KNO₃ + H₂O
+2HCl + Ba(OH)₂ → BaCl₂ + 2H₂O
+H₂CO₃ + 2KOH → K₂CO₃ + 2H₂O
+H₃PO₄ + 3KOH → K₃PO₄ + 3H₂O
+CH₃COOH + KOH → CH₃COOK + H₂O
+2HNO₃ + Mg(OH)₂ → Mg(NO₃)₂ + 2H₂O
+2HCl + Fe(OH)₂ → FeCl₂ + 2H₂O
+H₂SO₄ + Cu(OH)₂ → CuSO₄ + 2H₂O
+HCl + LiOH → LiCl + H₂O
+H₂CO₃ + Cu(OH)₂ → không phản ứng
+CH₃COOH + Al(OH)₃ → phản ứng yếu
+H₂SiO₃ + NaOH → khó xảy ra
+H₂CO₃ + Fe(OH)₃ → không rõ rệt
+CH₃COOH + Mg(OH)₂ → phản ứng chậm
+II. Acid + Kim loại
+2HCl + Zn → ZnCl₂ + H₂↑
+H₂SO₄ + Fe → FeSO₄ + H₂↑
+2HCl + Fe → FeCl₂ + H₂↑
+2HCl + Mg → MgCl₂ + H₂↑
+2HNO₃ + Ca → Ca(NO₃)₂ + H₂↑
+H₂SO₄ + Zn → ZnSO₄ + H₂↑
+6HCl + 2Al → 2AlCl₃ + 3H₂↑
+H₂SO₄ + Mg → MgSO₄ + H₂↑
+2HCl + Ca → CaCl₂ + H₂↑
+H₂SO₄ + Mn → MnSO₄ + H₂↑
+2HCl + Cr → CrCl₂ + H₂↑
+Cu + HCl → không phản ứng
+Ag + HCl → không phản ứng
+Au + HCl → không phản ứng
+Pt + H₂SO₄ loãng → không phản ứng
+Cu + H₂SO₄ loãng → không phản ứng
+Ag + H₂SO₄ loãng → không phản ứng
+Hg + HCl → không phản ứng
+Au + HNO₃ loãng → không phản ứng
+Pt + HCl → không phản ứng
+Cu + CH₃COOH → không phản ứng
+III. Acid + Muối
+HCl + AgNO₃ → AgCl↓ + HNO₃
+H₂SO₄ + BaCl₂ → BaSO₄↓ + 2HCl
+2HCl + Na₂CO₃ → 2NaCl + CO₂↑ + H₂O
+H₂SO₄ + Na₂SO₃ → Na₂SO₄ + SO₂↑ + H₂O
+2HNO₃ + CaCO₃ → Ca(NO₃)₂ + CO₂↑ + H₂O
+2HCl + CuCO₃ → CuCl₂ + CO₂↑ + H₂O
+H₂SO₄ + FeS → FeSO₄ + H₂S↑
+2HCl + Na₂S → 2NaCl + H₂S↑
+HCl + NaHCO₃ → NaCl + CO₂↑ + H₂O
+2CH₃COOH + Na₂CO₃ → 2CH₃COONa + CO₂↑ + H₂O
+H₂SO₄ + Na₂CO₃ → Na₂SO₄ + CO₂↑ + H₂O
+2HCl + K₂CO₃ → 2KCl + CO₂↑ + H₂O
+2HNO₃ + MgCO₃ → Mg(NO₃)₂ + CO₂↑ + H₂O
+H₂SO₄ + CaCO₃ → CaSO₄ + CO₂↑ + H₂O
+2HCl + FeS → FeCl₂ + H₂S↑
+HCl + NaNO₃ → không phản ứng
+H₂SO₄ + KCl → không phản ứng
+HNO₃ + Na₂SO₄ → không phản ứng
+HCl + K₂SO₄ → không phản ứng
+H₂SO₄ + NaCl → không phản ứng
+CH₃COOH + NaCl → không phản ứng
+HNO₃ + KNO₃ → không phản ứng
+HCl + CaCl₂ → không phản ứng
+H₂SO₄ + MgSO₄ → không phản ứng
+HCl + Na₂SO₄ → không phản ứng
+IV. Base + Muối
+2NaOH + CuSO₄ → Cu(OH)₂↓ + Na₂SO₄
+FeCl₃ + 3NaOH → Fe(OH)₃↓ + 3NaCl
+2KOH + MgSO₄ → Mg(OH)₂↓ + K₂SO₄
+Ca(OH)₂ + Na₂CO₃ → CaCO₃↓ + 2NaOH
+Ba(OH)₂ + CuCl₂ → Cu(OH)₂↓ + BaCl₂
+2NaOH + ZnSO₄ → Zn(OH)₂↓ + Na₂SO₄
+AlCl₃ + 3KOH → Al(OH)₃↓ + 3KCl
+2NaOH + FeSO₄ → Fe(OH)₂↓ + Na₂SO₄
+2KOH + Cu(NO₃)₂ → Cu(OH)₂↓ + 2KNO₃
+3NaOH + Fe(NO₃)₃ → Fe(OH)₃↓ + 3NaNO₃
+NaOH + KCl → không phản ứng
+KOH + NaNO₃ → không phản ứng
+Ba(OH)₂ + KNO₃ → không phản ứng
+NaOH + Na₂SO₄ → không phản ứng
+KOH + CaCl₂ → không phản ứng hoàn toàn
+NaOH + K₂SO₄ → không phản ứng
+LiOH + NaCl → không phản ứng
+Ca(OH)₂ + NaCl → không phản ứng
+KOH + BaCl₂ → không phản ứng
+NaOH + NaCl → không phản ứng
+V. Muối + Muối
+AgNO₃ + NaCl → AgCl↓ + NaNO₃
+BaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl
+Pb(NO₃)₂ + 2KI → PbI₂↓ + 2KNO₃
+CaCl₂ + Na₂CO₃ → CaCO₃↓ + 2NaCl
+CuSO₄ + BaCl₂ → BaSO₄↓ + CuCl₂
+NaCl + KNO₃ → không phản ứng
+Na₂SO₄ + KCl → không phản ứng
+CaCl₂ + Mg(NO₃)₂ → không phản ứng
+K₂SO₄ + NaNO₃ → không phản ứng
+NaCl + MgSO₄ → không phản ứng
+VI. Kim loại + Muối
+Fe + CuSO₄ → FeSO₄ + Cu↓`;
+
+        // --- XỬ LÝ DỮ LIỆU ---
+        const equations = [];
+        const lines = rawData.split('\n').map(l => l.trim()).filter(l => l && !l.match(/^[I|V|X]+\./));
+
+        const subMap = {'₀':'0', '₁':'1', '₂':'2', '₃':'3', '₄':'4', '₅':'5', '₆':'6', '₇':'7', '₈':'8', '₉':'9'};
+        const unSubscript = (str) => str.replace(/[₀-₉]/g, m => subMap[m] || m);
+
+        lines.forEach(line => {
+            if (!line.includes('→')) return;
+            const [leftSide, rightSide] = line.split('→').map(s => s.trim());
+            const reactantsRaw = leftSide.split('+').map(s => s.trim());
+
+            const normalizedReactants = reactantsRaw.map(r => {
+                let clean = unSubscript(r).toLowerCase();
+                clean = clean.replace(/^[0-9]+/, '');
+                clean = clean.replace(/\sloãng|\sđặc/g, '').trim();
+                return clean;
+            });
+
+            equations.push({
+                original: line,
+                reactants: normalizedReactants
+            });
+        });
+
+        // --- QUẢN LÝ TRẠNG THÁI & GIAO DIỆN ---
+        const introView = document.getElementById('intro-view');
+        const chatView = document.getElementById('chat-view');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+        const sendBtn = document.getElementById('send-btn');
+
+        let messages = [
+            { sender: 'bot', text: 'Xin chào! Hãy nhập tên các chất tham gia phản ứng (ví dụ: HCl + NaOH hoặc HCl và NaOH) để tôi kiểm tra sản phẩm cho bạn nhé.' }
+        ];
+
+        function openChat() {
+            introView.classList.add('hidden');
+            chatView.classList.remove('hidden');
+            chatView.classList.add('flex');
+            renderMessages();
+            chatInput.focus();
+        }
+
+        function openIntro() {
+            chatView.classList.add('hidden');
+            chatView.classList.remove('flex');
+            introView.classList.remove('hidden');
+        }
+
+        function scrollToBottom() {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function renderMessages() {
+            chatMessages.innerHTML = '';
+            messages.forEach((msg) => {
+                const isUser = msg.sender === 'user';
+                const wrapper = document.createElement('div');
+                wrapper.className = `flex ${isUser ? 'justify-end' : 'justify-start'}`;
+
+                // SVG đuôi tin nhắn
+                const botTail = `<svg class="absolute top-0 -left-3 w-3 h-4 text-white fill-current drop-shadow-sm" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="100,0 0,0 100,100" /></svg>`;
+                const userTail = `<svg class="absolute top-0 -right-3 w-3 h-4 text-blue-600 fill-current drop-shadow-sm" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,0 100,0 0,100" /></svg>`;
+
+                const bubble = document.createElement('div');
+                bubble.className = `relative max-w-[80%] rounded-2xl p-4 shadow-md ${
+                    isUser 
+                    ? 'bg-blue-600 text-white rounded-tr-none mr-2' 
+                    : 'bg-white text-gray-800 border border-gray-100 rounded-tl-none ml-2'
+                }`;
+
+                bubble.innerHTML = `
+                    ${isUser ? userTail : botTail}
+                    <p class="whitespace-pre-line leading-relaxed font-medium relative z-10"></p>
+                `;
+                
+                // An toàn XSS: Gán text bằng textContent
+                bubble.querySelector('p').textContent = msg.text;
+
+                wrapper.appendChild(bubble);
+                chatMessages.appendChild(wrapper);
+            });
+            scrollToBottom();
+        }
+
+        function processQuery(query) {
+            let cleanQuery = unSubscript(query).toLowerCase();
+            cleanQuery = cleanQuery.replace(/[+,\.\?]/g, ' ');
+            
+            let words = cleanQuery.split(/\s+/).filter(w => w);
+            words = words.map(w => w.replace(/^[0-9]+/, ''));
+
+            const foundMatches = [];
+
+            for (const eq of equations) {
+                let allReactantsPresent = true;
+                for (const reactant of eq.reactants) {
+                    if (!words.includes(reactant)) {
+                        allReactantsPresent = false;
+                        break;
+                    }
+                }
+                if (allReactantsPresent) {
+                    foundMatches.push(eq.original);
+                }
+            }
+
+            if (foundMatches.length > 0) {
+                return foundMatches.join('\n');
+            }
+
+            return "Hệ thống đang bị lỗi, xin quay lại sau.";
+        }
+
+        function sendMessage() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            // Thêm tin nhắn user
+            messages.push({ sender: 'user', text: text });
+            chatInput.value = '';
+            toggleSendBtn();
+            renderMessages();
+
+            // Xử lý và thêm tin nhắn bot sau 500ms
+            setTimeout(() => {
+                const responseText = processQuery(text);
+                messages.push({ sender: 'bot', text: responseText });
+                renderMessages();
+            }, 500);
+        }
+
+        function handleKeyPress(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function toggleSendBtn() {
+            sendBtn.disabled = chatInput.value.trim().length === 0;
+        }
+
+        // Khởi tạo
+        chatInput.addEventListener('input', toggleSendBtn);
+        toggleSendBtn();
+
+    </script>
+</body>
+</html>
